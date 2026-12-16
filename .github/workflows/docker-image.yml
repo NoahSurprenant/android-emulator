@@ -33,6 +33,13 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Docker Hub mirror and login
+        id: mirror
+        uses: PlayGrifball/setup-docker-mirror@3f898f4f1127771b02acadecebf0cc37ae49cebf # main
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
       - name: Build Docker image api-${{ matrix.version }}${{ matrix.image.suffix }}
         uses: docker/build-push-action@v6
         with:
@@ -66,6 +73,12 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
           
+      - name: Docker Hub mirror and login
+        id: mirror
+        uses: PlayGrifball/setup-docker-mirror@3f898f4f1127771b02acadecebf0cc37ae49cebf # main
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
       - name: Build minimal Docker image
         uses: docker/build-push-action@v6
         with:
